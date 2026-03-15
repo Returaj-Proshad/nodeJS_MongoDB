@@ -1,20 +1,22 @@
+const UserRepository = require("../repositories/userRepository");
+const CreateUser = require("../usecases/createUser");
+const UserDTO = require("../dto/UserDTO");
+
 exports.createUser = async (req, res) => {
-
   const db = req.db;
-  const users = db.collection("users");
 
-  const result = await users.insertOne({
-    name: req.body.name,
-    skill: req.body.skill,
-    createdAt: new Date()
-  });
+  const repo = new UserRepository(db);
+  const createUser = new CreateUser(repo);
+
+  const user = await createUser.execute(req.body);
+
+  const dto = new UserDTO(user);
 
   res.json({
     message: "User created",
-    id: result.insertedId
+    user: dto
   });
 };
-
 
 exports.getUsers = async (req, res) => {
 
