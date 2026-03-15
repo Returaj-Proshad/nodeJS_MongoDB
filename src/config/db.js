@@ -8,7 +8,7 @@ async function connectDB() {
     await client.connect();
     console.log("✅ MongoDB Connected");
 
-    const db = client.db("testDB");
+    const db = client.db("retuTest");
     return db;
 
   } catch (error) {
