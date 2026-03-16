@@ -1,5 +1,5 @@
 const UserModel = require("../models/UserModel");
-
+const { ObjectId } = require("mongodb");
 class UserRepository {
   constructor(db) {
     this.collection = db.collection("users");
@@ -17,6 +17,15 @@ class UserRepository {
       ...model,
       _id: result.insertedId
     };
+  }
+  
+  async findById(id) {
+    return await this.collection.findOne({
+      _id: new ObjectId(id)
+    });
+  }
+  async findAll() {
+    return await this.collection.find().toArray();
   }
 }
 
